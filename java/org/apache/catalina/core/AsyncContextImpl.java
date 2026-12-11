@@ -495,6 +495,17 @@ public class AsyncContextImpl implements AsyncContext, AsyncContextCallback {
 
 
     /**
+     * Has error processing (see {@link #setErrorState(Throwable, boolean)}) started for this asynchronous request?
+     * Tomcat internal method. Not exposed to applications.
+     *
+     * @return {@code true} if error processing has started, otherwise {@code false}
+     */
+    public boolean isErrorProcessingStarted() {
+        return hasErrorProcessingStarted.get();
+    }
+
+
+    /**
      * Sets the error state and optionally fires onError events to all registered listeners.
      *
      * @param t The throwable that caused the error, or {@code null}
